@@ -434,12 +434,10 @@
       transform-style: preserve-3d;
       transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease;
       will-change: transform;
-      background: radial-gradient(circle at 50% 32%, #f4f1ea 0%, #e5e2db 56%, #d5d2ca 100%);
+      background: radial-gradient(circle at 50% 34%, #ffffff 0%, #f6f4ef 62%, #eae6dd 100%);
     }
     html.dark #hero-portrait-card {
-      background:
-        radial-gradient(circle at 50% 34%, rgba(222, 192, 130, 0.11) 0%, rgba(222, 192, 130, 0.03) 34%, transparent 62%),
-        radial-gradient(ellipse at 50% 42%, #24252b 0%, #14151a 56%, #090a0d 100%);
+      background: radial-gradient(circle at 50% 34%, #ffffff 0%, #f5f2ec 64%, #e5e0d6 100%);
     }
     #hero-portrait-card .portrait-3d-subject {
       transform: scale(1.15);
@@ -2392,15 +2390,15 @@
                 <!-- Subtle Inner Studio Frame Hairline -->
                 <div class="hidden dark:block absolute inset-[6px] rounded-[16px] border border-white/[0.06] pointer-events-none z-10" aria-hidden="true"></div>
 
-                <!-- Transparent Full-Body Studio Cutout -->
+                <!-- Transparent Full-Body Studio Cutout over Crisp White Studio Frame -->
                 <img id="halftone-pfp-img" 
                      src="assets/images/lance-hero-portrait.png?v=3" 
                      alt="Lance De Vera — Formal Studio Portrait" 
-                     class="portrait-3d-subject relative z-10 w-full h-full object-contain object-bottom pointer-events-none select-none drop-shadow-[0_18px_30px_rgba(0,0,0,0.38)] dark:drop-shadow-[0_22px_38px_rgba(0,0,0,0.9)] contrast-[1.03] dark:brightness-[0.95] dark:contrast-[1.06]" />
+                     class="portrait-3d-subject relative z-10 w-full h-full object-contain object-bottom pointer-events-none select-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)] contrast-[1.03]" />
 
-                <!-- Soft Bottom Stage Blend + Glass Reflection Sweep + Specular Border -->
-                <div class="hidden dark:block absolute inset-x-0 bottom-0 h-16 z-10 pointer-events-none"
-                     style="background: linear-gradient(to top, rgba(9, 10, 13, 0.55) 0%, transparent 100%);"></div>
+                <!-- Soft Studio Edge Framing + Glass Reflection Sweep + Specular Border -->
+                <div class="hidden dark:block absolute inset-0 z-10 pointer-events-none"
+                     style="box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.14);"></div>
                 <div class="hero-glass-sweep" aria-hidden="true"></div>
                 <div class="holo-sheen z-20" id="hero-portrait-sheen" aria-hidden="true"></div>
                 <div class="hero-border-glint" aria-hidden="true"></div>
