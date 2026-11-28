@@ -432,12 +432,12 @@
     }
     #hero-portrait-card {
       transform-style: preserve-3d;
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
-      background: linear-gradient(180deg, #f3f5f8 0%, #eef1f5 72%, #e2e6ed 100%);
+      background: transparent;
     }
     html.dark #hero-portrait-card {
-      background: radial-gradient(ellipse at 50% 42%, #363b46 0%, #20242c 58%, #12141a 100%);
+      background: transparent;
     }
     #hero-portrait-card .portrait-3d-subject {
       transform: scale(1.15);
@@ -917,15 +917,17 @@
     }
 
     @keyframes applePortraitBreathe {
-      0%, 100% { transform: scale(1.15); }
-      50%      { transform: scale(1.185); }
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.026); }
     }
     #hero-portrait-card .portrait-3d-subject {
+      transform: scale(1);
+      transform-origin: 50% 65%;
       animation: applePortraitBreathe 13s ease-in-out infinite;
     }
     #hero-portrait-card:hover .portrait-3d-subject {
       animation-play-state: paused;
-      transform: scale(1.20);
+      transform: scale(1.035);
     }
 
     @keyframes heroGlassSweep {
@@ -2379,26 +2381,17 @@
           <!-- Top Hero Group: Apple Titanium Studio Portrait + Keynote Typography & Glass Quick-Access -->
           <div class="flex flex-col sm:flex-row items-center sm:items-center justify-center gap-6 sm:gap-11 lg:gap-14">
             
-            <!-- Full-Body 3D Studio Portrait Card (Exact 3:4 Ratio + Living Float + Liquid-Silver Edge) -->
+            <!-- Full-Body 3D Studio Portrait (Transparent Cutout Directly on Keynote Stage) -->
             <div class="shrink-0 flex items-center justify-center relative hero-stagger hero-stagger-2 hero-portrait-float" style="perspective: 1100px;">
               <div class="hero-stage-shadow" aria-hidden="true"></div>
               <div id="hero-portrait-card"
-                   class="relative w-[204px] sm:w-[270px] md:w-[294px] lg:w-[318px] h-[272px] sm:h-[360px] md:h-[392px] lg:h-[424px] rounded-2xl overflow-hidden flex items-center justify-center group select-none border border-black/15 dark:border-white/[0.16] shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_32px_80px_rgba(0,0,0,0.92)] bg-[#14161b]">
+                   class="relative w-[210px] sm:w-[276px] md:w-[300px] lg:w-[324px] h-[272px] sm:h-[360px] md:h-[392px] lg:h-[424px] flex items-end justify-center group select-none">
                 
-                <!-- Full-Resolution 3:4 Studio Portrait (Tighter Mid-Thigh Crop + Dark-Stage Studio Grade) -->
+                <!-- Transparent Full-Body Studio Cutout -->
                 <img id="halftone-pfp-img" 
-                     src="assets/images/lance-hero-portrait.jpg?v=2" 
+                     src="assets/images/lance-hero-portrait.png?v=3" 
                      alt="Lance De Vera — Formal Studio Portrait" 
-                     style="object-position: 50% 16%;"
-                     class="portrait-3d-subject relative z-0 w-full h-full object-cover pointer-events-none select-none brightness-[0.97] contrast-[1.05] dark:brightness-[0.83] dark:contrast-[1.13] dark:saturate-[0.88]" />
-
-                <!-- Deep Studio-to-Obsidian Blend Vignette + Subtle Top Rim Glow -->
-                <div class="hidden dark:block absolute inset-0 z-10 pointer-events-none"
-                     style="background: radial-gradient(ellipse at 50% 34%, transparent 32%, rgba(8, 9, 12, 0.56) 68%, rgba(5, 6, 8, 0.90) 100%), linear-gradient(to top, rgba(5, 6, 8, 0.72) 0%, transparent 30%), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0%, transparent 18%);"></div>
-
-                <div class="hero-glass-sweep" aria-hidden="true"></div>
-                <div class="holo-sheen z-20" id="hero-portrait-sheen" aria-hidden="true"></div>
-                <div class="hero-border-glint" aria-hidden="true"></div>
+                     class="portrait-3d-subject relative z-10 w-full h-full object-contain object-bottom pointer-events-none select-none drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)] dark:drop-shadow-[0_24px_48px_rgba(0,0,0,0.92)] contrast-[1.03] dark:brightness-[0.94] dark:contrast-[1.06]" />
               </div>
             </div>
 
@@ -6709,7 +6702,7 @@
   if (!pfpImg) return;
 
   function updateThemePortrait() {
-    const targetSrc = 'assets/images/lance-hero-portrait.jpg?v=2';
+    const targetSrc = 'assets/images/lance-hero-portrait.png?v=3';
     if (!pfpImg.src.endsWith(targetSrc)) {
       pfpImg.src = targetSrc;
     }
