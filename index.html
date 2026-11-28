@@ -1002,6 +1002,29 @@
       pointer-events: none;
       animation: frameBacklightPulse 6.5s ease-in-out infinite;
     }
+    @keyframes framePacketOrbit {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: -120; }
+    }
+    .frame-network-arc {
+      stroke-dasharray: 4 8;
+      animation: framePacketOrbit 16s linear infinite;
+    }
+    @keyframes heroHorizonPacket {
+      0%   { transform: translateX(-12vw); opacity: 0; }
+      15%  { opacity: 0.75; }
+      85%  { opacity: 0.75; }
+      100% { transform: translateX(112vw); opacity: 0; }
+    }
+    .hero-horizon-packet {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 204, 146, 0.85), transparent);
+      animation: heroHorizonPacket 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
     .frame-floor-shadow {
       position: absolute;
       left: 50%;
@@ -2441,7 +2464,9 @@
         <div class="hero-keynote-ring hero-keynote-ring--outer hidden sm:block"></div>
         <div class="hero-keynote-ring hero-keynote-ring--inner hidden sm:block"></div>
       </div>
-      <div class="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-black/[0.06] dark:via-white/[0.09] to-transparent"></div>
+      <div class="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-black/[0.06] dark:via-white/[0.09] to-transparent overflow-hidden">
+        <span class="hero-horizon-packet"></span>
+      </div>
       <div class="hero-spotlight" id="hero-spotlight"></div>
     </div>
 
@@ -2465,10 +2490,21 @@
                 <span class="absolute bottom-3 left-3 w-2.5 h-2.5 border-b border-l border-[#b89242]/55 z-20 pointer-events-none" aria-hidden="true"></span>
                 <span class="absolute bottom-3 right-3 w-2.5 h-2.5 border-b border-r border-[#b89242]/55 z-20 pointer-events-none" aria-hidden="true"></span>
 
-                <!-- Animated Frame Interior: Architectural Dot Matrix, Orbiting Ring & Warm Backlight -->
+                <!-- Animated Frame Interior: Architectural Dot Matrix, Network Topology Dial & Warm Backlight -->
                 <div class="frame-dot-matrix" aria-hidden="true"></div>
                 <div class="frame-studio-backlight" aria-hidden="true"></div>
                 <div class="frame-studio-ring" aria-hidden="true"></div>
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-[3] opacity-65" viewBox="0 0 264 424" fill="none" aria-hidden="true">
+                  <circle cx="132" cy="178" r="96" stroke="rgba(15,23,42,0.10)" stroke-width="0.75" class="frame-network-arc" />
+                  <line x1="28" y1="178" x2="62" y2="178" stroke="rgba(184,146,66,0.35)" stroke-width="0.75" />
+                  <line x1="202" y1="178" x2="236" y2="178" stroke="rgba(184,146,66,0.35)" stroke-width="0.75" />
+                  <circle cx="62" cy="178" r="2" fill="rgba(184,146,66,0.65)" />
+                  <circle cx="202" cy="178" r="2" fill="rgba(184,146,66,0.65)" />
+                  <circle cx="132" cy="82" r="2" fill="rgba(15,23,42,0.28)" />
+                  <circle cx="132" cy="274" r="2" fill="rgba(15,23,42,0.28)" />
+                </svg>
+                <span class="absolute top-3.5 left-4 font-mono-code text-[7.5px] tracking-[0.18em] text-black/35 uppercase z-20 pointer-events-none select-none" aria-hidden="true">SYS // 01</span>
+                <span class="absolute bottom-3.5 right-4 font-mono-code text-[7.5px] tracking-[0.18em] text-black/35 uppercase z-20 pointer-events-none select-none" aria-hidden="true">NET // SEC</span>
                 <div class="frame-floor-shadow" aria-hidden="true"></div>
 
                 <!-- Transparent Full-Body Studio Cutout over Crisp White Studio Frame -->
