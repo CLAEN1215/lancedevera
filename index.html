@@ -1373,8 +1373,19 @@
       overflow: hidden !important;
     }
     .proof-marquee-track {
-      animation: none !important;
-      transform: none !important;
+      animation: proofMarquee 42s linear infinite !important;
+      width: max-content !important;
+    }
+    .proof-tile {
+      width: 196px !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      padding: 6px !important;
+      gap: 6px !important;
+    }
+    .proof-tile > div:first-child {
+      width: 100% !important;
+      height: 92px !important;
     }
     .proof-tile,
     .ff-card,
