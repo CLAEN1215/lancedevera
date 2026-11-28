@@ -1358,6 +1358,38 @@
       color: #efe2c4;
     }
 
+    /* 9. Freeze All Images (Non-Scrollable, Non-Clickable Static Frames) */
+    img,
+    .ff-photo,
+    #hero-portrait-card .portrait-3d-subject {
+      pointer-events: none !important;
+      user-select: none !important;
+      -webkit-user-drag: none !important;
+      animation: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .proof-marquee-container {
+      overflow: hidden !important;
+    }
+    .proof-marquee-track {
+      animation: none !important;
+      transform: none !important;
+    }
+    .proof-tile,
+    .ff-card,
+    #timeline .group [data-cert-id],
+    #timeline .group button[onclick*="openEvidenceModal"] {
+      pointer-events: none !important;
+      cursor: default !important;
+    }
+    .ff-action-pills {
+      display: none !important;
+    }
+    #family-friends button[onclick*="openEvidenceModal"] {
+      display: none !important;
+    }
+
   </style>
 
   <!-- Motion One - Vanilla Framer Motion -->
@@ -3155,10 +3187,10 @@
             <div class="flex items-center justify-between mb-1.5 font-mono-code text-[8.5px] sm:text-[9px]">
               <div class="flex items-center gap-1.5 text-primary font-semibold tracking-wider uppercase">
                 <span class="material-symbols-outlined text-[13px] text-primary/70">verified</span>
-                <span>LIVE CREDENTIAL STREAM</span>
+                <span>CREDENTIAL ARCHIVE</span>
               </div>
               <div class="flex items-center gap-2 text-secondary tracking-wider uppercase">
-                <span class="hidden sm:inline-block px-1.5 py-0.2 rounded text-[7.5px] bg-surface-container-low dark:bg-white/[0.05] border border-surface-container/50 dark:border-white/[0.07]">HOVER TO PAUSE &middot; SELECT TO INSPECT</span>
+                <span class="hidden sm:inline-block px-1.5 py-0.2 rounded text-[7.5px] bg-surface-container-low dark:bg-white/[0.05] border border-surface-container/50 dark:border-white/[0.07]">14 VERIFIED RECORDS</span>
               </div>
             </div>
 
@@ -4416,6 +4448,7 @@
       const modalFallbackCode = document.getElementById('modal-fallback-code');
 
       function openEvidenceModal(item) {
+        return; // Images frozen: non-clickable static display per requirement
         const title = item.getAttribute('data-evidence-title') || 'Achievement';
         const issuer = item.getAttribute('data-evidence-issuer') || item.getAttribute('data-evidence-meta') || 'Institutional Record';
         const year = item.getAttribute('data-evidence-year') || '';
