@@ -1131,18 +1131,18 @@
       opacity: 1;
     }
 
-    /* Page 04: Floating Spatial Gallery Frames & Crisper Lens Sweep */
-    @keyframes ffCardFloat {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-4px); }
+    /* Page 04: Floating Spatial Image Breath & Crisper Lens Sweep (Keeps Click Hitboxes Rock-Solid) */
+    @keyframes ffPhotoBreath {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.032); }
     }
-    #slide-3.active .ff-card:not(:hover):not(.is-flipped) {
-      animation: ffCardFloat 6.4s ease-in-out infinite;
+    #slide-3.active .ff-card:not(:hover):not(.is-flipped) .ff-card-face--front img {
+      animation: ffPhotoBreath 7.2s ease-in-out infinite;
     }
-    #slide-3.active .ff-card.ff-delay-1 { animation-delay: 0s; }
-    #slide-3.active .ff-card.ff-delay-2 { animation-delay: 1.5s; }
-    #slide-3.active .ff-card.ff-delay-3 { animation-delay: 3.0s; }
-    #slide-3.active .ff-card.ff-delay-4 { animation-delay: 4.5s; }
+    #slide-3.active .ff-card.ff-delay-1 .ff-card-face--front img { animation-delay: 0s; }
+    #slide-3.active .ff-card.ff-delay-2 .ff-card-face--front img { animation-delay: 1.6s; }
+    #slide-3.active .ff-card.ff-delay-3 .ff-card-face--front img { animation-delay: 3.2s; }
+    #slide-3.active .ff-card.ff-delay-4 .ff-card-face--front img { animation-delay: 4.8s; }
     .ff-card-face--front::after {
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
     }
@@ -1170,7 +1170,7 @@
       #slide-2.active::before,
       #slide-3.active::before,
       #slide-2.active #timeline .grid > div.group,
-      #slide-3.active .ff-card {
+      #slide-3.active .ff-card .ff-card-face--front img {
         animation: none !important;
       }
     }
