@@ -382,7 +382,7 @@
     }
     .hero-keynote-glow {
       position: absolute;
-      left: 34%;
+      left: 50%;
       top: 50%;
       width: min(72vw, 760px);
       height: min(68vh, 560px);
@@ -395,7 +395,7 @@
     }
     .hero-keynote-ring {
       position: absolute;
-      left: 34%;
+      left: 50%;
       top: 50%;
       border-radius: 9999px;
       border: 1px solid rgba(255, 255, 255, 0.045);
@@ -639,6 +639,16 @@
     }
     .ff-face-back {
       transform: rotateY(180deg);
+    }
+    .ff-card:not(.is-flipped) .ff-face-back {
+      pointer-events: none;
+    }
+    .ff-card.is-flipped .ff-face-front {
+      pointer-events: none;
+    }
+    .ff-card.is-flipped .ff-face-back {
+      pointer-events: auto;
+      z-index: 5;
     }
 
     /* Razor-thin 1px liquid-silver perimeter tracking mouse cursor */
@@ -2530,7 +2540,7 @@
             </div>
 
             <!-- Hero Typography: Strictly Name + Short Description -->
-            <div id="hero-typo-parallax" class="flex flex-col justify-center text-center sm:text-left flex-1 min-w-0 transition-transform duration-500 ease-out">
+            <div id="hero-typo-parallax" class="flex flex-col justify-center text-center sm:text-left w-full sm:w-auto transition-transform duration-500 ease-out">
               <h1 class="hero-stagger hero-stagger-2 font-display-hero text-[44px] sm:text-[62px] lg:text-[74px] font-bold tracking-[-0.04em] text-primary leading-[0.90] select-none">
                 <span id="hero-glitch-name" class="hero-metallic-text">
                   Lance<br class="hidden sm:inline" /> De Vera
@@ -3863,8 +3873,8 @@
                           <h3 class="font-headline-sm text-[15px] sm:text-base font-bold text-white leading-tight">Michelle De Vera</h3>
                           <span class="font-mono-code text-[8px] text-white/60 tracking-widest uppercase shrink-0">MOTHER</span>
                         </div>
-                        <p class="font-body-sm text-[10.5px] sm:text-[11px] text-neutral-300 mt-0.5 leading-snug">
-                          My #1 supporter, basher, and chismis buddy behind every milestone.
+                        <p class="font-body-sm text-[10px] sm:text-[10.5px] text-neutral-300 mt-0.5 leading-snug">
+                          My #1 supporter, honest basher, and favorite chismis buddy—the quiet strength behind every milestone.
                         </p>
                         <div class="ff-accent-line mt-2.5"></div>
                       </div>
@@ -3940,8 +3950,8 @@
                           <h3 class="font-headline-sm text-[15px] sm:text-base font-bold text-white leading-tight">Alexie De Vera</h3>
                           <span class="font-mono-code text-[8px] text-white/60 tracking-widest uppercase shrink-0">FATHER</span>
                         </div>
-                        <p class="font-body-sm text-[10.5px] sm:text-[11px] text-neutral-300 mt-0.5 leading-snug">
-                          My blueprint of discipline, quiet strength, and best friend in hobbies.
+                        <p class="font-body-sm text-[10px] sm:text-[10.5px] text-neutral-300 mt-0.5 leading-snug">
+                          My blueprint of discipline, quiet strength, and best friend in hobbies—shaping how I work, think, and carry myself.
                         </p>
                         <div class="ff-accent-line mt-2.5"></div>
                       </div>
@@ -4129,8 +4139,8 @@
                           <h3 class="font-headline-sm text-[15px] sm:text-base font-bold text-white leading-tight">The Crew</h3>
                           <span class="font-mono-code text-[8px] text-white/60 tracking-widest uppercase shrink-0">INNER CIRCLE</span>
                         </div>
-                        <p class="font-body-sm text-[10.5px] sm:text-[11px] text-neutral-300 mt-0.5 leading-snug">
-                          8 years of shared laughs, late-night builds, and unforgettable memories.
+                        <p class="font-body-sm text-[10px] sm:text-[10.5px] text-neutral-300 mt-0.5 leading-snug">
+                          8 years of shared laughs, late-night builds, badminton rallies, and the circle that turns hard days into unforgettable stories.
                         </p>
                         <div class="ff-accent-line mt-2.5"></div>
                       </div>
