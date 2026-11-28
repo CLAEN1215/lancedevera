@@ -578,13 +578,6 @@
     .deck-slide.active .ff-delay-3 { transition-delay: 0.14s; }
     .deck-slide.active .ff-delay-4 { transition-delay: 0.20s; }
 
-    @media (min-width: 1024px) {
-      #family-friends-grid:hover .ff-card:not(:hover) {
-        opacity: 0.48;
-        filter: grayscale(0.45);
-        transition-delay: 0s;
-      }
-    }
     .ff-card:hover {
       z-index: 20;
       opacity: 1 !important;
@@ -1761,7 +1754,7 @@
     }
 
     html.dark .intro-overlay-shell {
-      background: #000000;
+      background: radial-gradient(ellipse 68% 54% at 50% 42%, rgba(218, 186, 122, 0.055) 0%, rgba(255, 255, 255, 0.015) 45%, #000000 78%);
       color: #ffffff;
     }
 
@@ -1799,7 +1792,8 @@
       animation: introBlink 0.9s infinite ease-in-out;
     }
     html.dark .intro-pulse-dot {
-      background: #ffffff;
+      background: #ebd39b;
+      box-shadow: 0 0 10px rgba(222, 192, 130, 0.7);
     }
 
     .intro-brand-name {
@@ -1813,7 +1807,12 @@
       color: #1d1d1f;
     }
     html.dark .intro-brand-name {
-      color: #ffffff;
+      background-image: linear-gradient(115deg, #d8dde6 0%, #ffffff 30%, #f5e6c4 50%, #ffffff 70%, #c6beb0 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: appleTitaniumSweep 6s ease-in-out infinite;
     }
 
     .intro-brand-sub {
@@ -1858,7 +1857,8 @@
       transition: width 0.05s linear;
     }
     html.dark .intro-progress-fill {
-      background: #ffffff;
+      background: linear-gradient(90deg, rgba(222, 192, 130, 0.75), #f5e6c4, #ffffff);
+      box-shadow: 0 0 12px rgba(222, 192, 130, 0.45);
     }
 
     .intro-progress-meta {
@@ -1898,8 +1898,8 @@
       transform: scale(1.03);
     }
     html.dark .intro-skip-pill {
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #a1a1a6;
+      border-color: rgba(222, 192, 130, 0.28);
+      color: #d6cbb3;
     }
     html.dark .intro-skip-pill:hover {
       color: #ffffff;
