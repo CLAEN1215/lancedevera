@@ -741,7 +741,14 @@
       transform: translateY(0);
     }
     .editorial-scrim {
-      background: linear-gradient(to top, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.68) 46%, transparent 100%);
+      margin: 10px;
+      padding: 10px 12px !important;
+      border-radius: 12px;
+      background: rgba(10, 11, 15, 0.72);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      backdrop-filter: saturate(180%) blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     /* 5. Editorial Dossier Micro-Polish & Living Titanium Hero Title */
@@ -2481,7 +2488,7 @@
             <div class="shrink-0 flex items-center justify-center relative hero-stagger hero-stagger-2 hero-portrait-float" style="perspective: 1100px;">
               <div class="hero-stage-shadow" aria-hidden="true"></div>
               <div id="hero-portrait-card"
-                   class="relative w-[172px] sm:w-[224px] md:w-[244px] lg:w-[264px] h-[272px] sm:h-[360px] md:h-[392px] lg:h-[424px] rounded-[22px] overflow-hidden flex items-end justify-center pt-3 group select-none border border-black/15 dark:border-[#dec082]/20 shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(245,230,196,0.22),inset_0_0_28px_rgba(222,192,130,0.05),0_32px_80px_rgba(0,0,0,0.92)]">
+                   class="relative w-[172px] sm:w-[224px] md:w-[244px] lg:w-[264px] h-[272px] sm:h-[360px] md:h-[392px] lg:h-[424px] rounded-[22px] overflow-hidden flex items-end justify-center pt-1 group select-none border border-black/15 dark:border-[#dec082]/20 shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(245,230,196,0.22),inset_0_0_28px_rgba(222,192,130,0.05),0_32px_80px_rgba(0,0,0,0.92)]">
                 
                 <!-- Subtle Inner Studio Frame Hairline & Corner Marks -->
                 <div class="hidden dark:block absolute inset-[6px] rounded-[16px] border border-black/[0.08] pointer-events-none z-20" aria-hidden="true"></div>
@@ -2509,7 +2516,7 @@
 
                 <!-- Transparent Full-Body Studio Cutout over Crisp White Studio Frame -->
                 <img id="halftone-pfp-img" 
-                     src="assets/images/lance-hero-portrait.png?v=3" 
+                     src="assets/images/lance-hero-portrait.png?v=4" 
                      alt="Lance De Vera — Formal Studio Portrait" 
                      class="portrait-3d-subject relative z-10 w-full h-full object-contain object-bottom pointer-events-none select-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)] contrast-[1.03]" />
 
@@ -6829,7 +6836,7 @@
   if (!pfpImg) return;
 
   function updateThemePortrait() {
-    const targetSrc = 'assets/images/lance-hero-portrait.png?v=3';
+    const targetSrc = 'assets/images/lance-hero-portrait.png?v=4';
     if (!pfpImg.src.endsWith(targetSrc)) {
       pfpImg.src = targetSrc;
     }
