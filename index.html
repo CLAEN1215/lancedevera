@@ -941,8 +941,79 @@
       z-index: 18;
       pointer-events: none;
       width: 55%;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
-      animation: heroGlassSweep 8.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 106, 0.20) 36%, rgba(255, 255, 255, 0.55) 50%, rgba(212, 175, 106, 0.16) 64%, transparent 100%);
+      animation: heroGlassSweep 7.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+    }
+
+    /* Frame Interior Depth: Architectural Dot Grid, Rotating Studio Ring & Breathing Backlight */
+    .frame-dot-matrix {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.11) 1px, transparent 1px);
+      background-size: 16px 16px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 48%, transparent 26%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.85) 100%);
+      mask-image: radial-gradient(ellipse at 50% 48%, transparent 26%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.85) 100%);
+    }
+    @keyframes frameRingOrbit {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .frame-studio-ring {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-top-color: rgba(184, 146, 66, 0.55);
+      border-right-color: rgba(184, 146, 66, 0.22);
+      z-index: 2;
+      pointer-events: none;
+      animation: frameRingOrbit 22s linear infinite;
+    }
+    .frame-studio-ring::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      transform: translateX(-50%);
+      border-radius: 9999px;
+      background: #b89242;
+      box-shadow: 0 0 8px rgba(184, 146, 66, 0.55);
+    }
+    @keyframes frameBacklightPulse {
+      0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.96); }
+      50%      { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+    }
+    .frame-studio-backlight {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      width: 82%;
+      height: 58%;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 106, 0.16) 0%, rgba(255, 255, 255, 0.65) 45%, transparent 74%);
+      z-index: 2;
+      pointer-events: none;
+      animation: frameBacklightPulse 6.5s ease-in-out infinite;
+    }
+    .frame-floor-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: 44%;
+      height: 12px;
+      transform: translateX(-50%);
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.28) 0%, transparent 72%);
+      filter: blur(4px);
+      z-index: 5;
+      pointer-events: none;
     }
 
     @keyframes appleCaretBlink {
@@ -2387,8 +2458,18 @@
               <div id="hero-portrait-card"
                    class="relative w-[204px] sm:w-[270px] md:w-[294px] lg:w-[318px] h-[272px] sm:h-[360px] md:h-[392px] lg:h-[424px] rounded-[22px] overflow-hidden flex items-end justify-center pt-3 group select-none border border-black/15 dark:border-[#dec082]/20 shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(245,230,196,0.22),inset_0_0_28px_rgba(222,192,130,0.05),0_32px_80px_rgba(0,0,0,0.92)]">
                 
-                <!-- Subtle Inner Studio Frame Hairline -->
-                <div class="hidden dark:block absolute inset-[6px] rounded-[16px] border border-white/[0.06] pointer-events-none z-10" aria-hidden="true"></div>
+                <!-- Subtle Inner Studio Frame Hairline & Corner Marks -->
+                <div class="hidden dark:block absolute inset-[6px] rounded-[16px] border border-black/[0.08] pointer-events-none z-20" aria-hidden="true"></div>
+                <span class="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-[#b89242]/55 z-20 pointer-events-none" aria-hidden="true"></span>
+                <span class="absolute top-3 right-3 w-2.5 h-2.5 border-t border-r border-[#b89242]/55 z-20 pointer-events-none" aria-hidden="true"></span>
+                <span class="absolute bottom-3 left-3 w-2.5 h-2.5 border-b border-l border-[#b89242]/55 z-20 pointer-events-none" aria-hidden="true"></span>
+                <span class="absolute bottom-3 right-3 w-2.5 h-2.5 border-b border-r border-[#b89242]/55 z-20 pointer-events-none" aria-hidden="true"></span>
+
+                <!-- Animated Frame Interior: Architectural Dot Matrix, Orbiting Ring & Warm Backlight -->
+                <div class="frame-dot-matrix" aria-hidden="true"></div>
+                <div class="frame-studio-backlight" aria-hidden="true"></div>
+                <div class="frame-studio-ring" aria-hidden="true"></div>
+                <div class="frame-floor-shadow" aria-hidden="true"></div>
 
                 <!-- Transparent Full-Body Studio Cutout over Crisp White Studio Frame -->
                 <img id="halftone-pfp-img" 
