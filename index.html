@@ -432,12 +432,14 @@
     }
     #hero-portrait-card {
       transform-style: preserve-3d;
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease;
       will-change: transform;
-      background: transparent;
+      background: radial-gradient(circle at 50% 32%, #f4f1ea 0%, #e5e2db 56%, #d5d2ca 100%);
     }
     html.dark #hero-portrait-card {
-      background: transparent;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(222, 192, 130, 0.11) 0%, rgba(222, 192, 130, 0.03) 34%, transparent 62%),
+        radial-gradient(ellipse at 50% 42%, #24252b 0%, #14151a 56%, #090a0d 100%);
     }
     #hero-portrait-card .portrait-3d-subject {
       transform: scale(1.15);
@@ -2381,17 +2383,27 @@
           <!-- Top Hero Group: Apple Titanium Studio Portrait + Keynote Typography & Glass Quick-Access -->
           <div class="flex flex-col sm:flex-row items-center sm:items-center justify-center gap-6 sm:gap-11 lg:gap-14">
             
-            <!-- Full-Body 3D Studio Portrait (Transparent Cutout Directly on Keynote Stage) -->
+            <!-- Full-Body 3D Studio Portrait Frame (Apple Obsidian + 5% Champagne-Gold Studio Placeholder) -->
             <div class="shrink-0 flex items-center justify-center relative hero-stagger hero-stagger-2 hero-portrait-float" style="perspective: 1100px;">
               <div class="hero-stage-shadow" aria-hidden="true"></div>
               <div id="hero-portrait-card"
-                   class="relative w-[210px] sm:w-[276px] md:w-[300px] lg:w-[324px] h-[272px] sm:h-[360px] md:h-[392px] lg:h-[424px] flex items-end justify-center group select-none">
+                   class="relative w-[204px] sm:w-[270px] md:w-[294px] lg:w-[318px] h-[272px] sm:h-[360px] md:h-[392px] lg:h-[424px] rounded-[22px] overflow-hidden flex items-end justify-center pt-3 group select-none border border-black/15 dark:border-[#dec082]/20 shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(245,230,196,0.22),inset_0_0_28px_rgba(222,192,130,0.05),0_32px_80px_rgba(0,0,0,0.92)]">
                 
+                <!-- Subtle Inner Studio Frame Hairline -->
+                <div class="hidden dark:block absolute inset-[6px] rounded-[16px] border border-white/[0.06] pointer-events-none z-10" aria-hidden="true"></div>
+
                 <!-- Transparent Full-Body Studio Cutout -->
                 <img id="halftone-pfp-img" 
                      src="assets/images/lance-hero-portrait.png?v=3" 
                      alt="Lance De Vera — Formal Studio Portrait" 
-                     class="portrait-3d-subject relative z-10 w-full h-full object-contain object-bottom pointer-events-none select-none drop-shadow-[0_18px_36px_rgba(0,0,0,0.28)] dark:drop-shadow-[0_24px_48px_rgba(0,0,0,0.92)] contrast-[1.03] dark:brightness-[0.94] dark:contrast-[1.06]" />
+                     class="portrait-3d-subject relative z-10 w-full h-full object-contain object-bottom pointer-events-none select-none drop-shadow-[0_18px_30px_rgba(0,0,0,0.38)] dark:drop-shadow-[0_22px_38px_rgba(0,0,0,0.9)] contrast-[1.03] dark:brightness-[0.95] dark:contrast-[1.06]" />
+
+                <!-- Soft Bottom Stage Blend + Glass Reflection Sweep + Specular Border -->
+                <div class="hidden dark:block absolute inset-x-0 bottom-0 h-16 z-10 pointer-events-none"
+                     style="background: linear-gradient(to top, rgba(9, 10, 13, 0.55) 0%, transparent 100%);"></div>
+                <div class="hero-glass-sweep" aria-hidden="true"></div>
+                <div class="holo-sheen z-20" id="hero-portrait-sheen" aria-hidden="true"></div>
+                <div class="hero-border-glint" aria-hidden="true"></div>
               </div>
             </div>
 
